@@ -102,13 +102,10 @@ def classificar_numero(n):
         conjuntos["Z (Inteiros)"] = True
         conjuntos["Q (Racionais)"] = True
         valor_int = int(n)
-        # Naturais: inteiros >= 0
         if valor_int >= 0:
             conjuntos["N (Naturais)"] = True
     elif isinstance(n, float) and math.isfinite(n):
-        # Tenta representar como fracao para checar racionalidade
         frac = Fraction(n).limit_denominator(10**6)
-        # Se a fracao reconvertida para float e proxima do valor original
         if abs(float(frac) - n) < 1e-10:
             conjuntos["Q (Racionais)"] = True
         else:
@@ -166,14 +163,13 @@ print("  HIERARQUIA: N c Z c Q c R")
 print("=" * 60)
 
 print("""
-  Todo Natural e Inteiro:      3 in N => 3 in Z   ✓
-  Todo Inteiro e Racional:    -5 in Z => -5 in Q  ✓
-  Todo Racional e Real:      1/3 in Q => 1/3 in R ✓
-  Irracionais sao Reais:      pi in I => pi in R  ✓
-  Irracionais NAO sao Racionais: pi NOT in Q      ✓
+  Todo Natural e Inteiro:      3 in N => 3 in Z
+  Todo Inteiro e Racional:    -5 in Z => -5 in Q
+  Todo Racional e Real:      1/3 in Q => 1/3 in R
+  Irracionais sao Reais:      pi in I => pi in R
+  Irracionais NAO sao Racionais: pi NOT in Q
 """)
 
-# Demonstracao: pertinencia inclusiva
 numero = 4
 print(f"  Numero: {numero}")
 print(f"    E Natural?    {numero >= 0 and isinstance(numero, int)}")
